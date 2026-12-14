@@ -8,7 +8,7 @@ export const siteConfig = {
     'Previously building production web systems with React, TypeScript, and Java/Spring Boot. Now focused on user research, interaction design, and accessible design systems.',
   email: 'dheerajd0720@gmail.com',
   location: 'Available for Product & UI/UX Design roles',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: 'https://docs.google.com/document/d/1KGBevtWgx3jVMO5jpV1ut0q1TEPkYGwe/edit?usp=sharing&ouid=105397993522493376721&rtpof=true&sd=true',
   links: {
     linkedin: 'https://www.linkedin.com/in/dheerajdass',
     github: 'https://github.com/dheeraj040720',
