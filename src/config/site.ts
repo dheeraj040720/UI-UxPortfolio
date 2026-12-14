@@ -1,16 +1,16 @@
 export const siteConfig = {
   name: 'Dheeraj',
-  fullName: 'Dheeraj Kumar',
-  role: 'Product Designer & UI/UX Engineer',
+  fullName: 'Dheeraj D',
+  role: 'UI/UX DESIGNER',
   eyebrow: 'Full-Stack Developer → UI/UX Designer',
   headline: 'Designing calm, clear interfaces grounded in how software is actually built.',
   intro:
     'Previously building production web systems with React, TypeScript, and Java/Spring Boot. Now focused on user research, interaction design, and accessible design systems.',
-  email: 'hello@yourdomain.com',
+  email: 'dheerajd0720@gmail.com',
   location: 'Available for Product & UI/UX Design roles',
   resumeUrl: '/resume.pdf',
   links: {
-    linkedin: 'https://linkedin.com/in/your-profile',
+    linkedin: 'https://www.linkedin.com/in/dheerajdass',
     github: 'https://github.com/dheeraj040720',
   },
   categories: ['All', 'Web', 'Mobile', 'Dashboard', 'Design System'] as const,
@@ -36,13 +36,13 @@ export const siteConfig = {
   ],
   experience: [
     {
-      period: '2024 — Present',
+      period: '2026-Present',
       role: 'UI/UX & Product Design (Transition)',
       org: 'Independent Case Studies & Freelance',
       detail: 'Designed end-to-end web, mobile, and dashboard case studies with user research, Figma systems, and interactive prototypes.',
     },
     {
-      period: '2022 — 2024',
+      period: '2022 — 2023',
       role: 'Full-Stack Software Developer',
       org: 'Enterprise Web Applications',
       detail: 'Built customer-facing React/TypeScript interfaces and Java/Spring Boot microservices, partnering closely with product designers.',
