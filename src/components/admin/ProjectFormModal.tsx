@@ -16,11 +16,13 @@ function GalleryUploader({
   images,
   folder,
   onChange,
+  onError,
 }: {
   label: string;
   images: CaseStudyImage[];
   folder: string;
   onChange: (next: CaseStudyImage[]) => void;
+  onError: (msg: string) => void;
 }) {
   const [uploading, setUploading] = useState(false);
 
@@ -31,6 +33,8 @@ function GalleryUploader({
     try {
       const urls = await Promise.all(files.map((f) => uploadProjectImage(f, folder)));
       onChange([...images, ...urls.map((url) => ({ url, alt: '', caption: '' }))]);
+    } catch (err) {
+      onError((err as Error).message || 'Image upload failed.');
     } finally {
       setUploading(false);
     }
@@ -262,8 +266,8 @@ export function ProjectFormModal({ project, nextSortOrder, onClose, onSaved }: P
             <textarea rows={4} value={process} onChange={(e) => setProcess(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink" />
           </div>
 
-          <GalleryUploader label="Wireframes & Explorations" images={wireframes} folder="wireframes" onChange={setWireframes} />
-          <GalleryUploader label="Final Screens" images={finals} folder="finals" onChange={setFinals} />
+          <GalleryUploader label="Wireframes & Explorations" images={wireframes} folder="wireframes" onChange={setWireframes} onError={setError} />
+          <GalleryUploader label="Final Screens" images={finals} folder="finals" onChange={setFinals} onError={setError} />
 
           <div>
             <label className="block text-xs font-medium text-ink">Outcome &amp; Learnings</label>
@@ -311,6 +315,8 @@ export function ProjectFormModal({ project, nextSortOrder, onClose, onSaved }: P
               Published
             </label>
           </div>
+
+          {error && <p role="alert" className="rounded-lg bg-red-500/10 p-3 text-xs text-red-600">{error}</p>}
 
           <div className="flex justify-end gap-3 border-t border-line pt-4">
             <button type="button" onClick={onClose} className="rounded-lg border border-line px-4 py-2 text-sm text-slate">
