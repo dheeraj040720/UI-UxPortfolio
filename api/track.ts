@@ -152,7 +152,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
   if (insertError) {
     console.error('Visit insert error:', insertError);
-    return res.status(500).json({ error: 'Failed to record visit', details: insertError.message });
+    return res.status(500).json({ error: 'Failed to record visit' });
   }
 
   return res.status(200).json({ ok: true, notified });
