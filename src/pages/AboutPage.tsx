@@ -21,20 +21,16 @@ export function AboutPage() {
               From shipping full-stack code to designing the experiences behind it.
             </h1>
             <p className="text-base leading-relaxed text-slate">
-              I spent my early career building web applications with React, TypeScript, and
-              Java/Spring Boot. Working directly on production interfaces taught me that the hardest
-              problems are rarely technical—they are about clarity, hierarchy, and understanding
-              what users actually need.
-            </p>
-            <p className="text-base leading-relaxed text-slate">
-              Today, I bring systems thinking and engineering empathy into UI/UX design—bridging
-              research, Figma design systems, and real-world feasibility.
+              UI/UX Designer with hands-on experience designing web and mobile products in Figma,
+              from wireframes to high-fidelity prototypes. A full-stack background (Bosch,
+              Edubridge) enables clean developer handoff and cross-functional collaboration.
+              Focused on user-centered, accessible digital experiences.
             </p>
           </div>
 
           <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-semibold text-ink">Curriculum Vitae / Resume</h2>
+              <h2 className="text-base font-semibold text-ink">Resume Pdf</h2>
               <p className="text-sm text-slate">PDF format • Updated 2026</p>
             </div>
             <a
@@ -53,7 +49,7 @@ export function AboutPage() {
             <h2 className="text-xl font-semibold text-ink">Experience</h2>
             <div className="space-y-6 border-l border-line pl-6">
               {siteConfig.experience.map((item) => (
-                <div key={item.role} className="space-y-1">
+                <div key={`${item.org}-${item.role}`} className="space-y-1">
                   <span className="font-mono text-xs text-muted">{item.period}</span>
                   <h3 className="text-base font-semibold text-ink">{item.role}</h3>
                   <p className="text-sm font-medium text-accent">{item.org}</p>

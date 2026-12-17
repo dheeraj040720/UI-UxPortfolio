@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, Code2, Compass, Download, LayoutGrid, Plus } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { siteConfig } from '../config/site';
 import type { Project } from '../types/database';
 import { ProjectCard } from '../components/ProjectCard';
 import { FadeUp } from '../components/MotionPrimitives';
+
+const capabilityIcons = [Compass, LayoutGrid, Code2];
 
 export function HomePage() {
   const [featured, setFeatured] = useState<Project[]>([]);
@@ -107,24 +109,45 @@ export function HomePage() {
             </h2>
           </FadeUp>
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {siteConfig.capabilities.map((cap, idx) => (
-              <FadeUp
-                key={cap.title}
-                delay={idx * 0.06}
-                className="flex flex-col justify-between rounded-xl border border-line bg-surface p-7"
-              >
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{cap.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate">{cap.description}</p>
-                </div>
-                <ul className="mt-6 space-y-1.5 border-t border-line pt-4 font-mono text-xs text-muted">
-                  {cap.items.map((item) => (
-                    <li key={item}>• {item}</li>
-                  ))}
-                </ul>
-              </FadeUp>
-            ))}
+          <div className="grid items-start gap-8 md:grid-cols-3">
+            {siteConfig.capabilities.map((cap, idx) => {
+              const Icon = capabilityIcons[idx] ?? Compass;
+              return (
+                <FadeUp key={cap.title} delay={idx * 0.06}>
+                  <div
+                    tabIndex={0}
+                    className="group flex flex-col rounded-xl border border-line bg-surface p-7 transition-all duration-300 motion-reduce:transition-none hover:-translate-y-1 hover:shadow-lg focus-within:-translate-y-1 focus-within:shadow-lg"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-subtle text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-ink group-focus-within:bg-accent group-focus-within:text-accent-ink">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h3 className="text-lg font-semibold text-ink">{cap.title}</h3>
+                      <Plus
+                        aria-hidden="true"
+                        className="ml-auto h-4 w-4 shrink-0 text-muted opacity-0 transition-transform duration-300 group-hover:rotate-45 [@media(hover:hover)]:opacity-100"
+                      />
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-slate">{cap.description}</p>
+                    <div className="grid grid-rows-[1fr] transition-all duration-300 ease-out motion-reduce:transition-none [@media(hover:hover)]:grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
+                      <div className="overflow-hidden">
+                        <ul className="mt-6 space-y-1.5 border-t border-line pt-4 font-mono text-xs text-muted">
+                          {cap.items.map((item, i) => (
+                            <li
+                              key={item}
+                              style={{ transitionDelay: `${i * 45}ms` }}
+                              className="transition-all duration-300 [@media(hover:hover)]:-translate-y-1 [@media(hover:hover)]:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                            >
+                              • {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </FadeUp>
+              );
+            })}
           </div>
         </div>
       </section>
