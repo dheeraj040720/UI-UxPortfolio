@@ -7,10 +7,12 @@ export function AboutPage() {
     <section className="mx-auto max-w-container px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <FadeUp className="lg:col-span-4">
-          <div className="flex aspect-[4/5] items-center justify-center rounded-xl border border-line bg-subtle">
-            <span className="font-serif text-6xl text-muted">
-              {siteConfig.name.charAt(0)}
-            </span>
+          <div className="overflow-hidden rounded-xl border border-line bg-subtle aspect-[4/5]">
+            <img
+              src="/DheerajD_Photo.jpg"
+              alt="Dheeraj"
+              className="h-full w-full object-cover object-top"
+            />
           </div>
         </FadeUp>
 
